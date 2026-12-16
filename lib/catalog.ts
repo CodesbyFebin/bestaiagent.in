@@ -1,7 +1,6 @@
 import type { Entity, EntityType, EvidenceRecord } from "@/lib/catalog-types";
 import { evidence as baseEvidence } from "@/lib/evidence";
 import { entities as baseEntities } from "@/lib/entities";
-import { legacyAgentSources } from "@/lib/legacy-agents";
 import { recoveryEntities } from "@/lib/recovery-entities";
 import { recoveryEvidence } from "@/lib/recovery-evidence";
 
