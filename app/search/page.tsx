@@ -1,1 +1,36 @@
-import type { Metadata } from "next";import Link from "next/link";import { publicEntities } from "@/lib/catalog";export const metadata:Metadata={title:"Search the AI Entity Graph",description:"Search verified AI agents, models, frameworks and providers.",robots:{index:false,follow:true}};type P={searchParams:Promise<{q?:string}>};export default async function Page({searchParams}:P){const {q=""}=await searchParams;const term=q.trim().toLowerCase();const results=term?publicEntities.filter((e)=>`${e.name} ${e.developer} ${e.summary} ${e.categories.join(" ")}`.toLowerCase().includes(term)):[];return <div className="shell detail"><h1 style={{fontSize:"48px"}}>Search</h1><form action="/search"><input name="q" defaultValue={q} placeholder="Search agents, models, frameworks…"/><button className="button" type="submit">Search</button></form>{term&&<><p className="muted">{results.length} verified result(s)</p><ul>{results.map((e)=><li key={e.id}><Link href={`/${e.type}s/${e.slug}`}>{e.name}</Link> — {e.type}</li>)}</ul></>}</div>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { searchCatalog } from "@/lib/search";
+
+export const metadata: Metadata = {
+  title: "Search the AI Entity Graph",
+  description: "Search verified AI projects and editorial guides.",
+  robots: { index: false, follow: true }
+};
+
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+
+export default async function SearchPage({ searchParams }: Props) {
+  const { q } = await searchParams;
+  const value = (Array.isArray(q) ? q[0] : q)?.trim().slice(0, 160) ?? "";
+  const { results, count } = searchCatalog(value);
+
+  return <div className="shell detail">
+    <h1>Search</h1>
+    <form className="searchWidget" role="search" action="/search">
+      <label htmlFor="search-query">Search projects and guides</label>
+      <input id="search-query" type="search" name="q" defaultValue={value} maxLength={160} />
+      <button className="button buttonPrimary" type="submit">Search</button>
+    </form>
+    {value && <section>
+      <h2>{count} {count === 1 ? "result" : "results"}</h2>
+      <div className="searchResults">
+        {results.map(result => <Link key={result.id} href={result.url}>
+          <strong>{result.name}</strong>
+          <span>{result.type} · {result.verification}</span>
+          <small>{result.summary}</small>
+        </Link>)}
+      </div>
+    </section>}
+  </div>;
+}

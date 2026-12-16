@@ -123,7 +123,7 @@ export const legacyPages: Record<string, { title: string; description: string; b
   "privacy-policy": {
     title: "Privacy policy",
     description: "BestAIAgent.in privacy overview.",
-    body: ["The public directory is designed to work without requiring user accounts.", "Operational analytics, if enabled, should be minimized and documented."],
+    body: ["The public directory is designed to work without requiring user accounts.", "The prompt workspace stores saved prompts in this browser. Use the delete control in the workspace or clear the site’s browser storage to remove them.", "Operational analytics, if enabled, should be minimized and documented."],
     index: true
   },
   "terms": {

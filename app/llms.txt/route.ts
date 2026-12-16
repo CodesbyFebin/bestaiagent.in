@@ -32,6 +32,9 @@ Publication rule: discovery is not verification. Public entity detail pages requ
 - ${SITE.url}/ai-agent-market-map
 - ${SITE.url}/glossary-hub
 
+## Prompt workspace
+- ${SITE.url}/workspace
+
 ## Trust and methodology
 - ${SITE.url}/methodology
 - ${SITE.url}/editorial-policy

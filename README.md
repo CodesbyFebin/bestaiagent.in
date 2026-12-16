@@ -4,8 +4,8 @@ Evidence-first authority graph for AI agents, models, frameworks, providers and 
 
 ## Production
 
-- Canonical domain: `https://bestaiagent.in`
-- WWW: `https://www.bestaiagent.in`
+- Canonical domain: `https://www.bestaiagent.in`
+- Apex: `https://bestaiagent.in`
 - Vercel project: `bestaiagent-clean-preview`
 - Production repository: `CodesbyFebin/bestaiagent.in`
 
@@ -26,11 +26,8 @@ The clean merge intentionally excludes synthetic rankings, fake review counts, u
 ## Commands
 
 ```bash
-npm install
-npm run verify:catalog
-npm run typecheck
-npm run lint
-npm run build
+npm ci
+npm run verify
 npm start
 ```
 
@@ -53,3 +50,7 @@ npm start
 ## Publication doctrine
 
 Unknown stays unknown. A verified identity does not automatically verify pricing, capabilities, compliance, benchmark performance, India billing, data residency, or licensing. Those require field-specific evidence.
+
+## Prompt workspace
+
+The workspace assembles editable prompts from the supplied workflow templates. Saved prompts stay in browser storage. The workspace does not call a model provider.
